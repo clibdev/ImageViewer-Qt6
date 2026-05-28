@@ -1,17 +1,6 @@
 #pragma once
-#include <QLabel>
-#include <QPixmap>
-#include <QWheelEvent>
-#include <QMouseEvent>
-#include <QPoint>
-#include <QPinchGesture>
-#include <QtWidgets>
-#include <QMenu>
-#include <QAction>
-#include <QClipboard>
 
-#include <iostream>
-#include <optional>
+#include <QtWidgets>
 
 class ImageViewer : public QGraphicsView {
   Q_OBJECT
@@ -26,14 +15,10 @@ public:
   ImageViewer(QWidget *parent = nullptr);
   void setPixmap(const QPixmap &pixmap, int desiredWidth, int desiredHeight);
   QPixmap pixmap() const;
-  void scale(qreal s);
   void resize(int desiredWidth, int desiredHeight);
-  void zoomIn();
-  void zoomOut();
 
 protected:
   bool event(QEvent *event) override;
   void wheelEvent(QWheelEvent *event) override;
-  bool nativeGestureEvent(QNativeGestureEvent *event);
   void keyPressEvent(QKeyEvent *event) override;
 };
